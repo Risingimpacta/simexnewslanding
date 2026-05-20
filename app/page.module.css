@@ -1,0 +1,121 @@
+/* Animated Background */
+.animatedBg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.radialGradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top, #f97316 0%, transparent 50%);
+  opacity: 0.1;
+}
+
+.gridPattern {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+.blobOrange {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  width: 50rem;
+  height: 50rem;
+  background: rgba(249, 115, 22, 0.3);
+  border-radius: 50%;
+  filter: blur(128px);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.blobPurple {
+  position: absolute;
+  bottom: 0;
+  right: -25%;
+  width: 40rem;
+  height: 40rem;
+  background: rgba(147, 51, 234, 0.2);
+  border-radius: 50%;
+  filter: blur(128px);
+  animation: pulse 4s ease-in-out infinite 1s;
+}
+
+.blobCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rem;
+  height: 60rem;
+  background: rgba(249, 115, 22, 0.05);
+  border-radius: 50%;
+  filter: blur(150px);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* Gradient Text Animation */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #f97316, #fb923c, #f97316);
+  background-size: 200% 200%;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* Glass Card Effect */
+.glassCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glassCard:hover {
+  border-color: rgba(249, 115, 22, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+}
